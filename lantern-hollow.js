@@ -213,7 +213,11 @@ function falloff(c,x,y,w,h,col){
  c.save();c.translate(x,y);c.scale(w,h);
  let g=c.createRadialGradient(0,0,0,0,0,1);
  for(let [u,t] of col)g.addColorStop(u,t);
- c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()
+ // A vignette with a tinted outer stop must cover portrait and wide edges.
+ c.fillStyle=g;
+ if(col.at(-1)[1].endsWith('00'))c.fillRect(-1,-1,2,2);
+ else c.fillRect(-x/w,-y/h,c.canvas.width/w,c.canvas.height/h);
+ c.restore()
 }
 function gardenPlate(c,w,height,screen,h,season){
  const night=state.night,moon=season==='winter',wet=state.weather==='rain';

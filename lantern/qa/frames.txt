@@ -1,0 +1,6 @@
+renaissance.html camp {"fps":59,"draws":202,"frameMedian":16.7,"frame95":16.7,"drawMedian":0.7,"draw95":1.6}
+renaissance.html shrine {"fps":59,"draws":201,"frameMedian":16.7,"frame95":16.8,"drawMedian":1.3,"draw95":2.2}
+renaissance.html travelling {"fps":59,"draws":203,"frameMedian":16.7,"frame95":16.7,"drawMedian":1,"draw95":1.9}
+lantern.html camp {"fps":60,"draws":205,"frameMedian":16.7,"frame95":16.7,"drawMedian":1.1,"draw95":2}
+lantern.html shrine {"fps":60,"draws":204,"frameMedian":16.7,"frame95":16.8,"drawMedian":1.5,"draw95":3}
+lantern.html travelling {"fps":57,"draws":194,"frameMedian":16.7,"frame95":16.8,"drawMedian":1.3,"draw95":4}
