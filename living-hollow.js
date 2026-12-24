@@ -191,7 +191,10 @@ function changeScene(id,x,y){
  if(id)state.homeRecords[id]??={slide:false,searched:{}};
  state.room=id;keys.clear();waypoints=[];pending=null;nearId=null;floaters=[];artParticles=[];
  Object.assign(player,{x,y,dir:id?5:1,heading:id?5:1,bearing:id?5:1,facing:{x:0,y:id?-1:1},lastDX:0,lastDY:id?-1:1,stuckTime:0,speed:0,gait:'idle',action:'door',actionT:0,actionLength:.42,moving:false,dodgeT:0,blocking:false,artAction:null,swing:0});
- cam.x=x;cam.y=y;lastMapSignature='';resize();if(id){settleIndoorFeet();locateRoomCamera()}else reveal(true);
+ cam.x=x;cam.y=y;lastMapSignature='';
+ // Resizing clears the backing buffer. Even in performance mode, paint this frame.
+ resize();lastRenderTime=0;
+ if(id){settleIndoorFeet();locateRoomCamera()}else reveal(true);
  if(ambient)ambient.volume=id?.085:.24;
  canvas.animate?.([{opacity:.3},{opacity:1}],{duration:220});updateHud();save()
 }
@@ -263,7 +266,11 @@ function seekInside(q){
 function insideInteract(q){
  let h=homes[state.room],r=state.homeRecords[h.id];
  if(!canReachRoom(q)){seekInside(q);return}
- if(q.kind==='exit'){if(!h.loft){changeScene(null,h.door?.x??h.x,h.door?.y??(h.y+2.64));if((id||state.room)&&typeof playField==='function')playField('door',player.x,player.y)}return}
+ if(q.kind==='exit'){
+  // changeScene plays the door sound while it still knows the previous room.
+  if(!h.loft)changeScene(null,h.door?.x??h.x,h.door?.y??(h.y+2.64));
+  return
+ }
  if(q.kind==='slide'){
   if(r.slide&&Math.floor(player.x)===h.partition){toast('Step clear of the screen.');return}
   animateActor('door',q);
