@@ -1,0 +1,29 @@
+/* Hearth ledger · compact indigo paper */
+#panelBody .i13{font:14px/1.45 system-ui;color:#f0e1c9;overflow-wrap:anywhere}
+#panelBody .i13 nav{position:sticky;top:-1px;z-index:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:#122136;padding:5px 0;border-bottom:1px solid #c5a37055;box-shadow:0 5px 14px #111d3290}
+#panelBody .i13 button{min-height:43px;min-width:0;text-align:center;line-height:1.2;font-size:13px;padding:7px 8px;font-weight:500}
+#panelBody .i13 nav button{font-size:12px;padding:4px 0;white-space:nowrap}
+.i13title{letter-spacing:.1px;font:18px/1.3 var(--r-serif);color:#f4d693;margin:17px 0 4px}
+.i13cell{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #8199b13d}
+.i13cell small,.i13note{font-size:13px;line-height:1.5;color:#bdcede}
+.i13note{margin:.65em 0}
+.i13cell small{display:block;margin-top:2px}
+.i13cell>.i13fill{flex:1;min-width:0}
+.i13cell>.i13row{flex-wrap:nowrap;flex-shrink:0;margin:0}
+#panelBody .i13cell>.i13row button{min-width:43px}
+.i13cell b,.i13paper b{font:17px/1.3 var(--r-serif);color:#fff0c9}
+.i13item{width:31px;height:31px;image-rendering:pixelated;object-fit:contain}
+.i13art,.i13art img{display:block;width:60px;max-width:60px;height:62px;object-fit:contain;image-rendering:pixelated}
+.i13face{width:65px;height:74px;object-fit:contain;filter:drop-shadow(2px 2px 5px #05080abb)}
+.i13goods{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:9px 2px;border-bottom:1px solid #8199b13d;color:#f2dfb3}
+.i13goods span{display:flex;align-items:center;gap:3px}
+.i13goods .i13item{width:24px;height:24px}
+.i13row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.i13row>*{flex:1}
+.i13paper{border-left:2px solid #d8b475;background:#0713297a;margin:12px 0;padding:12px}
+.i13paper .i13row:last-child{margin-bottom:0}
+.i13 .lack{color:#ffa688}
+.i13 .ok{color:#b2d9bd}
+.i13post{font-size:13px;color:#d8bd94}
+.i13post select{display:block;width:100%;min-height:44px;font-size:14px;margin-top:4px;background:#253b54;color:#ffedc0;border:1px solid #c4ab82bb;padding:6px}
+@media(max-width:800px){#panelBody .i13 nav button{font-size:11px}.i13cell{gap:6px}.i13cell b{font-size:15px}.i13art,.i13art img{width:45px;max-width:45px;height:51px}.i13cell small,.i13note{font-size:12px}}

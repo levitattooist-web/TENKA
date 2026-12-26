@@ -1,0 +1,13 @@
+{
+  "name": "TENKA · The Strange Province",
+  "short_name": "TENKA",
+  "id": "./province.html",
+  "start_url": "./province.html?v=13",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111821",
+  "theme_color": "#141b23",
+  "icons": [
+    {"src": "./province13/crest.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
