@@ -1,0 +1,16 @@
+/* Paper controls, gold edging and touch targets. */
+#panel .mix-row{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px;color:#e9dcc1;min-height:62px;padding-top:8px}
+.mix-row output{color:#dfba6b;font-variant-numeric:tabular-nums}
+#panel .mix-row input{grid-column:1 / -1;accent-color:#e7c278;width:100%;padding:0;height:39px;touch-action:pan-y}
+#score-library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:12px 0}
+#score-library button{padding:10px;min-height:44px;text-align:left}
+#score-library button:before{content:'▷ ';color:#dfb368}
+#score-library button.playing{border-color:#ecc67d;color:#ffe6b8;background:#204161}
+#score-library button.playing:before{content:'♫ '}
+#toasts{pointer-events:none}
+html:has(#roadWelcome) #toasts{display:none}
+#panel button:focus-visible,.hotbar button:focus-visible{outline:2px solid #ffda90;outline-offset:1px}
+#panel button:active:not(:disabled),.tools button:active:not(:disabled){box-shadow:inset 0 0 14px #cba15f44}
+#panel button:disabled,.tools button:disabled{cursor:default}
+@media(max-width:520px){#score-library button{font-size:13px}#panelBody .mix-row{font-size:15px}}
+
